@@ -5,7 +5,19 @@ A Caddy image with a Katapult DNS provider, for ACME DNS challenges (wildcard ce
 - `libdns-katapult/` — fork of [libdns/katapult](https://github.com/libdns/katapult), rewritten for libdns v1 (needed by Caddy 2.10+). Adds SRV/CAA support, MX/SRV priority on writes, and v1 `SetRecords`/`DeleteRecords` semantics.
 - `caddy-dns-katapult/` — fork of [caddy-dns/katapult](https://github.com/caddy-dns/katapult), updated to Caddy v2.11.
 
+## Image
+
+GitHub Actions publishes an amd64 image to GHCR on every push to `main`:
+
+```sh
+docker pull ghcr.io/d34ndev/katapult-caddy:latest
+```
+
+Tags: `latest`, the Caddy version (e.g. `2.11.7`), `sha-<commit>`, and `<version>` for `v*` git tags. It's a drop-in replacement for the official `caddy` image.
+
 ## Build
+
+To build it yourself:
 
 ```sh
 docker build -t caddy-katapult .
