@@ -1,0 +1,7 @@
+{
+	acme_dns katapult {env.KATAPULT_API_TOKEN}
+}
+
+example.com, *.example.com {
+	respond "hello"
+}

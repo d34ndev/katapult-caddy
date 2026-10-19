@@ -1,0 +1,15 @@
+{
+	acme_ca https://pebble:14000/dir
+	acme_ca_root /etc/caddy/pebble.minica.pem
+	log {
+		level DEBUG
+	}
+}
+
+{$E2E_DOMAIN} {
+	tls {
+		dns katapult {env.KATAPULT_API_TOKEN}
+		propagation_timeout -1
+	}
+	respond "ok"
+}
